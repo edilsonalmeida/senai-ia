@@ -1,0 +1,69 @@
+{% extends "cursos/base.html" %}
+{% load formatos %}
+
+{% block titulo %}{{ curso.titulo }} · {{ escola.nome }}{% endblock %}
+{% block descricao %}{{ curso.resumo }}{% endblock %}
+
+{% block conteudo %}
+<section class="pagina-topo">
+  <div class="container">
+    <a href="{% url 'lista_cursos' %}" class="link-seta">← Todos os cursos</a>
+    <p class="eyebrow mono">// {{ curso.categoria_nome|lower }}</p>
+    <h1>{{ curso.titulo }}</h1>
+    <p class="lead">{{ curso.descricao }}</p>
+    <ul class="card__meta mono">
+      <li>{{ curso.nivel }}</li>
+      <li>{{ curso.carga_horaria }} horas</li>
+      <li>{{ curso.modalidade }}</li>
+      <li>Próxima turma: {{ curso.proxima_turma }}</li>
+    </ul>
+  </div>
+</section>
+
+<section class="secao secao--sem-topo">
+  <div class="container detalhe">
+    <div>
+      <h2>O que você vai aprender</h2>
+      <ul class="checklist">
+        {% for item in curso.aprendizados %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+
+      <h2>Conteúdo do curso</h2>
+      <ol class="modulos">
+        {% for titulo, descricao in curso.modulos %}
+        <li>
+          <span class="mono">Módulo {{ forloop.counter|stringformat:"02d" }}</span>
+          <strong>{{ titulo }}</strong>
+          <p class="muted">{{ descricao }}</p>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+
+    <aside class="compra">
+      <span class="tag">{{ curso.categoria_nome }}</span>
+      <p class="muted">{{ curso.parcelas }}x de</p>
+      <p class="compra__preco">{{ curso.valor_parcela|brl }}</p>
+      <p class="muted">ou {{ curso.preco|brl }} à vista</p>
+      <a href="https://wa.me/{{ escola.whatsapp }}?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20curso%20{{ curso.titulo|urlencode }}" class="btn btn--bloco" target="_blank" rel="noopener">Quero me inscrever</a>
+      <ul class="compra__lista">
+        <li>Certificado digital</li>
+        <li>Acesso vitalício</li>
+        <li>Projeto para portfólio</li>
+        <li>Garantia de 7 dias</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+{% if relacionados %}
+<section class="secao secao--clara">
+  <div class="container">
+    <h2>Você também pode gostar</h2>
+    <div class="grid-cards">
+      {% for curso in relacionados %}{% include "cursos/_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

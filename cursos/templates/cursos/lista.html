@@ -1,0 +1,31 @@
+{% extends "cursos/base.html" %}
+
+{% block titulo %}Cursos · {{ escola.nome }}{% endblock %}
+
+{% block conteudo %}
+<section class="pagina-topo">
+  <div class="container">
+    <p class="eyebrow mono">// catálogo</p>
+    <h1>Nossos cursos</h1>
+    <p class="lead">Encontre a formação certa para o seu momento.</p>
+    <div class="filtros">
+      <a href="{% url 'lista_cursos' %}" class="filtro {% if not categoria_ativa %}ativo{% endif %}">Todos</a>
+      {% for chave, nome in categorias.items %}
+        <a href="?categoria={{ chave }}" class="filtro {% if categoria_ativa == chave %}ativo{% endif %}">{{ nome }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="secao secao--sem-topo">
+  <div class="container">
+    <div class="grid-cards">
+      {% for curso in cursos %}
+        {% include "cursos/_card.html" %}
+      {% empty %}
+        <p class="muted">Nenhum curso nesta categoria no momento.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

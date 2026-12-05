@@ -1,0 +1,29 @@
+{% extends "cursos/base.html" %}
+
+{% block titulo %}Contato · {{ escola.nome }}{% endblock %}
+
+{% block conteudo %}
+<section class="pagina-topo">
+  <div class="container container--estreito">
+    <p class="eyebrow mono">// contato</p>
+    <h1>Fale com a gente</h1>
+    <p class="lead">Tire suas dúvidas sobre cursos, turmas e formas de pagamento.</p>
+  </div>
+</section>
+
+<section class="secao secao--sem-topo">
+  <div class="container container--estreito">
+    <div class="contatos">
+      <a href="https://wa.me/{{ escola.whatsapp }}" class="contato" target="_blank" rel="noopener">
+        <span class="mono">WhatsApp</span><strong>{{ escola.telefone }}</strong>
+      </a>
+      <a href="mailto:{{ escola.email }}" class="contato">
+        <span class="mono">E-mail</span><strong>{{ escola.email }}</strong>
+      </a>
+      <div class="contato">
+        <span class="mono">Endereço</span><strong>{{ escola.endereco }}</strong>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

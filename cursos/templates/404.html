@@ -1,0 +1,14 @@
+{% extends "cursos/base.html" %}
+
+{% block titulo %}Página não encontrada{% endblock %}
+
+{% block conteudo %}
+<section class="pagina-topo">
+  <div class="container container--estreito">
+    <p class="eyebrow mono">// erro 404</p>
+    <h1>Página não encontrada</h1>
+    <p class="lead">O endereço que você acessou não existe ou foi removido.</p>
+    <a href="{% url 'lista_cursos' %}" class="btn">Ver cursos</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,110 @@
+{% extends "cursos/base.html" %}
+
+{% block conteudo %}
+<section class="hero">
+  <div class="container hero__grid">
+    <div>
+      <p class="eyebrow mono">// inscrições abertas para 2027</p>
+      <h1>Sua carreira em <span class="destaque">tecnologia</span> começa aqui.</h1>
+      <p class="lead">{{ escola.slogan }} Cursos práticos de programação, dados, cloud e segurança, com professores do mercado e certificado.</p>
+      <div class="hero__acoes">
+        <a href="{% url 'lista_cursos' %}" class="btn">Ver todos os cursos</a>
+        <a href="https://wa.me/{{ escola.whatsapp }}" class="btn btn--ghost" target="_blank" rel="noopener">Falar com um consultor</a>
+      </div>
+    </div>
+    <div class="terminal" aria-hidden="true">
+      <div class="terminal__barra"><i></i><i></i><i></i></div>
+      <pre class="mono"><span class="c">$</span> pip install carreira-em-ti
+<span class="ok">✔</span> lógica de programação
+<span class="ok">✔</span> projetos reais
+<span class="ok">✔</span> mentoria ao vivo
+<span class="ok">✔</span> certificado
+<span class="c">$</span> python proximo_passo.py
+&gt; Bem-vindo(a) à {{ escola.nome }}!<span class="cursor">▌</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="numeros">
+  <div class="container numeros__grid">
+    <div><strong>{{ total_cursos }}</strong><span>cursos</span></div>
+    <div><strong>+12 mil</strong><span>alunos formados</span></div>
+    <div><strong>4,9/5</strong><span>avaliação média</span></div>
+    <div><strong>100%</strong><span>prático</span></div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="container">
+    <div class="secao__cabecalho">
+      <div>
+        <p class="eyebrow mono">// em destaque</p>
+        <h2>Cursos mais procurados</h2>
+      </div>
+      <a href="{% url 'lista_cursos' %}" class="link-seta">Todos os cursos →</a>
+    </div>
+    <div class="grid-cards">
+      {% for curso in destaques %}{% include "cursos/_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="secao secao--escura">
+  <div class="container">
+    <p class="eyebrow mono">// áreas</p>
+    <h2>Escolha seu caminho</h2>
+    <div class="areas">
+      {% for chave, nome in categorias.items %}
+        <a href="{% url 'lista_cursos' %}?categoria={{ chave }}" class="area"><span class="mono">0{{ forloop.counter }}</span>{{ nome }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="container">
+    <p class="eyebrow mono">// por que estudar aqui</p>
+    <h2>Aprendizado que vira resultado</h2>
+    <div class="beneficios">
+      <div><h3>Projetos reais</h3><p class="muted">Cada curso termina com um projeto para o seu portfólio.</p></div>
+      <div><h3>Aulas ao vivo</h3><p class="muted">Tire dúvidas na hora com professores que atuam no mercado.</p></div>
+      <div><h3>Acesso vitalício</h3><p class="muted">Gravações e materiais disponíveis para sempre, com atualizações.</p></div>
+      <div><h3>Comunidade</h3><p class="muted">Networking com alunos, ex-alunos e empresas parceiras.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao--clara">
+  <div class="container">
+    <p class="eyebrow mono">// depoimentos</p>
+    <h2>Quem já passou por aqui</h2>
+    <div class="depoimentos">
+      {% for d in depoimentos %}
+      <blockquote>
+        <p>“{{ d.texto }}”</p>
+        <footer><strong>{{ d.nome }}</strong><span class="muted">{{ d.cargo }}</span></footer>
+      </blockquote>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="container container--estreito">
+    <p class="eyebrow mono">// dúvidas frequentes</p>
+    <h2>Perguntas frequentes</h2>
+    <div class="faq">
+      {% for pergunta, resposta in faq %}
+      <details><summary>{{ pergunta }}</summary><p class="muted">{{ resposta }}</p></details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container cta__inner">
+    <h2>Pronto para dar o próximo passo?</h2>
+    <a href="https://wa.me/{{ escola.whatsapp }}" class="btn" target="_blank" rel="noopener">Quero me inscrever</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}{{ escola.nome }}{% endblock %}</title>
+  <meta name="description" content="{% block descricao %}{{ escola.slogan }}{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'cursos/css/style.css' %}">
+</head>
+<body>
+  <header class="topo">
+    <div class="container topo__inner">
+      <a href="{% url 'home' %}" class="logo"><span class="logo__mark">&gt;_</span> {{ escola.nome }}</a>
+      <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <nav class="nav">
+        {% with rota=request.resolver_match.url_name %}
+        <a href="{% url 'home' %}" {% if rota == 'home' %}class="ativo"{% endif %}>Início</a>
+        <a href="{% url 'lista_cursos' %}" {% if rota == 'lista_cursos' or rota == 'detalhe_curso' %}class="ativo"{% endif %}>Cursos</a>
+        <a href="{% url 'sobre' %}" {% if rota == 'sobre' %}class="ativo"{% endif %}>Sobre</a>
+        <a href="{% url 'contato' %}" {% if rota == 'contato' %}class="ativo"{% endif %}>Contato</a>
+        {% endwith %}
+        <a href="https://wa.me/{{ escola.whatsapp }}" class="btn btn--sm" target="_blank" rel="noopener">Fale conosco</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>{% block conteudo %}{% endblock %}</main>
+
+  <footer class="rodape">
+    <div class="container rodape__grid">
+      <div>
+        <a href="{% url 'home' %}" class="logo"><span class="logo__mark">&gt;_</span> {{ escola.nome }}</a>
+        <p class="muted">{{ escola.slogan }}</p>
+      </div>
+      <div>
+        <h4>Áreas</h4>
+        {% for chave, nome in categorias.items %}
+          <a href="{% url 'lista_cursos' %}?categoria={{ chave }}">{{ nome }}</a>
+        {% endfor %}
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <a href="mailto:{{ escola.email }}">{{ escola.email }}</a>
+        <a href="https://wa.me/{{ escola.whatsapp }}" target="_blank" rel="noopener">{{ escola.telefone }}</a>
+        <span class="muted">{{ escola.endereco }}</span>
+      </div>
+      <div>
+        <h4>Redes</h4>
+        <a href="{{ escola.instagram }}" target="_blank" rel="noopener">Instagram</a>
+        <a href="{{ escola.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="container rodape__base mono">© {% now "Y" %} {{ escola.nome }} · Todos os direitos reservados</div>
+  </footer>
+
+  <a href="https://wa.me/{{ escola.whatsapp }}" class="whats-float" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+  <script src="{% static 'cursos/js/main.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{% extends "cursos/base.html" %}
+
+{% block titulo %}Sobre · {{ escola.nome }}{% endblock %}
+
+{% block conteudo %}
+<section class="pagina-topo">
+  <div class="container container--estreito">
+    <p class="eyebrow mono">// sobre nós</p>
+    <h1>Ensinamos tecnologia do jeito que ela é usada no mercado.</h1>
+    <p class="lead">A {{ escola.nome }} nasceu para aproximar quem quer aprender TI das práticas reais das empresas. Nossos professores atuam no mercado e cada curso é construído em torno de projetos.</p>
+  </div>
+</section>
+
+<section class="secao secao--sem-topo">
+  <div class="container container--estreito">
+    <div class="beneficios beneficios--2">
+      <div><h3>Missão</h3><p class="muted">Formar profissionais de tecnologia preparados para os desafios reais do mercado.</p></div>
+      <div><h3>Visão</h3><p class="muted">Ser referência em educação prática de TI no Brasil.</p></div>
+      <div><h3>Metodologia</h3><p class="muted">Aprender fazendo: teoria curta, muita prática e feedback constante.</p></div>
+      <div><h3>Valores</h3><p class="muted">Clareza, inclusão, colaboração e aprendizado contínuo.</p></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
