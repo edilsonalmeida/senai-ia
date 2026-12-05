@@ -25,7 +25,12 @@ SECRET_KEY = "django-insecure--kaxf@mdzk_bym2o#!*p@(3bugouh(4gx-vdm28$4f0rcsr02q
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    'senai-ia.vercel.app',
+    '.vercel.app',   # aceita também os domínios de preview da Vercel
+    'localhost',
+    '127.0.0.1',
+]
 
 
 # Application definition
